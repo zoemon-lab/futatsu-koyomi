@@ -1,0 +1,27 @@
+{
+  "name": "フタツノコヨミ｜日本と現地の二重カレンダー",
+  "short_name": "フタツノコヨミ",
+  "description": "海外で学ぶ・働く人のためのカレンダーです。日本の祝日と、現地の祝日（中国・台湾・韓国・タイ・シンガポール・アメリカ・イギリス・ドイツの見本つき、変更できます）、学校の行事を色分けしてならべます。どちらかだけ休みの日のお知らせ、登校日数の計算",
+  "id": "/futatsu-koyomi/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#be123c",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

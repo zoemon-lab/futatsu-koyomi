@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>フタツノコヨミ｜日本の祝日と、現地の祝日と、学校の行事を1枚で</title>
+<meta name="description" content="海外で学ぶ・働く人のためのカレンダーです。日本の祝日と、現地の祝日（中国・台湾・韓国・タイ・シンガポール・アメリカ・イギリス・ドイツの見本つき、変更できます）、学校の行事を色分けしてならべます。どちらかだけ休みの日のお知らせ、登校日数の計算、カレンダーファイルの読み込み、月・年間の印刷に対応。">
+<meta name="theme-color" content="#be123c">
+<meta property="og:title" content="フタツノコヨミ｜日本の祝日と、現地の祝日と、学校の行事を1枚で">
+<meta property="og:type" content="website">
+<meta property="og:description" content="海外で学ぶ・働く人のためのカレンダーです。日本の祝日と、現地の祝日（中国・台湾・韓国・タイ・シンガポール・アメリカ・イギリス・ドイツの見本つき、変更できます）、学校の行事を色分けしてならべます。どちらかだけ休みの日のお知らせ、登校日数の計算、カレンダーファイルの読み込み、月・年間の印刷に対応。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="フタツノコヨミ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#be123c}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input[type=checkbox],.ck input[type=radio]{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .w{text-align:center;font-weight:800;font-size:13px}.dy{border:2px solid var(--line);border-radius:10px;min-height:84px;padding:4px;background:var(--card);text-align:left;overflow:hidden;display:block;width:100%}.dy b{font-size:15px}.dy.o{opacity:.35}.dy.t{border-color:var(--a)}.dy.su b{color:#dc2626}.dy.sa b{color:#2563eb}.dy span{display:block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 4px;margin-top:2px;line-height:1.3;overflow:hidden}.j{background:#fee2e2;color:#991b1b}.l{background:#dbeafe;color:#1e40af}.s{background:#dcfce7;color:#166534}.c{background:#fef3c7;color:#92400e}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.mm{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}.mm table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}.mm td{padding:2px 0;border-radius:5px}
+@media(max-width:560px){.dy{min-height:66px}.dy span{font-size:9.5px;padding:1px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">暦</div><div>フタツノコヨミ<small>日本と現地の二重カレンダー</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/
+
+/* ===== このアプリ ===== */
+/* ===== 共通：画面の小道具（appStart・data-b のつなぎこみ・data-act） ===== */
+const APP={o:null,pd:false,pend:false,on:false};let S={};
+const addD=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const t5=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?pad2(+m[1])+':'+m[2]:''};
+const tmin=s=>{const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+const seg1=(o,k)=>o==null?undefined:k[0]==='#'?o.find(x=>x.id===k.slice(1)):o[k];
+function getP(p){return p.split('.').reduce(seg1,S)}
+function setP(p,v){const a=p.split('.');const k=a.pop();const o=a.reduce(seg1,S);if(o)o[k]=v}
+function save(){try{const t=JSON.stringify(S);if(APP.o.write)APP.o.write(t);else localStorage.setItem(APP.o.key,t)}catch(e){toast('保存できませんでした（端末の空きが足りないかもしれません）')}}
+const F=(lab,html)=>`<label class="fld"><span>${lab}</span>${html}</label>`;
+const I=(p,o={})=>`<input class="inp ${o.c??(o.t==='date'||o.t==='time'?'':'w100')}" type="${o.t||'text'}" data-b="${p}" ${o.r?'data-r="1"':''} value="${esc(o.t==='time'?t5(getP(p)):getP(p)??'')}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.x||''}>`;
+const TA=(p,o={})=>`<textarea class="inp" data-b="${p}" ${o.r?'data-r="1"':''} style="min-height:${o.h||70}px" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>${esc(getP(p)??'')}</textarea>`;
+const OPT=(L,v)=>L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`}).join('');
+const SEL=(p,L,o={})=>`<select class="inp ${o.c||''}" data-b="${p}" ${o.n?'data-n="1"':''} ${o.r===0?'':'data-r="1"'} ${o.x||''}>${OPT(L,getP(p))}</select>`;
+const CK=(p,lab,o={})=>`<label class="ck"><input type="checkbox" data-b="${p}" ${o.r===0?'':'data-r="1"'} ${getP(p)?'checked':''}>${lab}</label>`;
+const SEG=(p,L)=>`<div class="seg">${L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];const on=String(getP(p)??'')===String(a);return `<button data-set="${p}" data-val="${esc(a)}" class="${on?'on':''}" aria-pressed="${on}">${esc(b)}</button>`}).join('')}</div>`;
+const B=(act,lab,c='')=>`<button class="btn ${c}" data-act="${esc(act)}">${lab}</button>`;
+const X=(act,l='消す')=>`<button class="xbtn" data-act="${esc(act)}" aria-label="${l}">×</button>`;
+function render(){const o=APP.o;const ae=document.activeElement;const fk=ae&&ae!==document.body&&(ae.dataset?.b||ae.id);const ss=ae?.tagName==='TEXTAREA'||ae?.type==='text'||ae?.type==='search'?ae.selectionStart:null;
+ $('#tabs').innerHTML=(o.tabs||[]).map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('');
+ $('#main').innerHTML=(o.views[S.tab]||Object.values(o.views)[0])();
+ if(fk){const e=$$('[data-b]',$('#main')).find(x=>x.dataset.b===fk)||document.getElementById(fk);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(ss!=null)try{e.setSelectionRange(ss,ss)}catch(x){}}}
+ o.after?.()}
+/* 入力のあとの書きなおしは、ボタンを押している途中なら離すまで待つ（押したボタンが消えないように） */
+function later(){APP.pend=true;setTimeout(()=>{if(!APP.pd&&APP.pend){APP.pend=false;render()}},0)}
+function appStart(o){APP.o=o;S=o.def();try{const j=JSON.parse((o.raw!==undefined?o.raw:localStorage.getItem(o.key))||'null');if(j&&j.v===S.v)S={...S,...j}}catch(e){}
+ o.init?.();
+ if(APP.on)return render();APP.on=true;
+ document.addEventListener('pointerdown',()=>{APP.pd=true},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{APP.pd=false;if(APP.pend)setTimeout(()=>{if(APP.pend){APP.pend=false;render()}},20)},true));
+ document.addEventListener('click',e=>{const t=e.target;let el;
+  if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();scrollTo(0,0);return}
+  if(el=t.closest('[data-set]')){const cur=getP(el.dataset.set);setP(el.dataset.set,typeof cur==='number'?+el.dataset.val:el.dataset.val);APP.o.chg?.(el.dataset.set,el.dataset.val);save();render();return}
+  if((el=t.closest('[data-act]'))&&!el.disabled){const a=el.dataset.act.split(':');const f=APP.o.act[a[0]];if(f)f(...a.slice(1),el)}});
+ document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.b){let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number'||t.type==='range'||t.dataset.n)v=v===''?'':+v;setP(t.dataset.b,v);APP.o.chg?.(t.dataset.b,v);save();if(t.dataset.r)later()}else APP.o.change?.(t,e)});
+ document.addEventListener('input',e=>APP.o.input?.(e.target,e));
+ $('#logo').onclick=()=>{S.tab=(o.tabs&&o.tabs[0]||[])[0]||S.tab;render()};
+ render();registerSW()}
+
+/* ===== 共通：祝日（振替休日・国民の休日つき） ===== */
+const nthMon=(y,m,n)=>{const f=new Date(y,m-1,1).getDay();return 1+((8-f)%7)+(n-1)*7};
+const HC={};function holidays(y){if(HC[y])return HC[y];const H={};const add=(m,d,n)=>H[`${y}-${pad2(m)}-${pad2(d)}`]=n;add(1,1,'元日');add(1,nthMon(y,1,2),'成人の日');add(2,11,'建国記念の日');add(2,23,'天皇誕生日');add(3,Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4)),'春分の日');add(4,29,'昭和の日');add(5,3,'憲法記念日');add(5,4,'みどりの日');add(5,5,'こどもの日');add(7,nthMon(y,7,3),'海の日');add(8,11,'山の日');add(9,nthMon(y,9,3),'敬老の日');add(9,Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4)),'秋分の日');add(10,nthMon(y,10,2),'スポーツの日');add(11,3,'文化の日');add(11,23,'勤労感謝の日');
+ Object.keys(H).sort().forEach(k=>{const d=parseD(k);if(d.getDay()===0){const x=new Date(d);do{x.setDate(x.getDate()+1)}while(H[ymd(x)]);H[ymd(x)]='振替休日'}});
+ Object.keys(H).forEach(k=>{if(H[k]==='振替休日')return;const d=parseD(k);d.setDate(d.getDate()+2);const k2=ymd(d);if(H[k2]&&H[k2]!=='振替休日'){const mid=new Date(parseD(k));mid.setDate(mid.getDate()+1);const km=ymd(mid);if(!H[km]&&mid.getDay()!==0)H[km]='国民の休日'}});return HC[y]=H}
+const holName=k=>holidays(+k.slice(0,4))[k]||'';
+const isOff=k=>{const w=parseD(k).getDay();return w===0||w===6||!!holName(k)};
+
+/* 旧暦：端末の中国暦（Intl の chinese）を使う。1日ずつ見て、その年にふくまれる旧暦の日をさがす */
+const luf=c=>{try{return new Intl.DateTimeFormat('en-u-ca-'+c,{timeZone:'UTC',month:'numeric',day:'numeric'})}catch(e){return null}};
+const LUF={chinese:luf('chinese'),dangi:luf('dangi')};
+const LUC={};
+/* 端末の計算が1日ずれる年（新月が北京の夜中の直前）：中国の発表に合わせた旧正月 */
+const LUX={2027:'2027-02-06',2030:'2030-02-03'};
+/* 新暦の日 → {m,d,leap} */
+function lunOf(k,c='chinese'){const F=LUF[c];if(!F)return null;const [y,mo,da]=k.split('-').map(Number);const p=F.formatToParts(Date.UTC(y,mo-1,da,12));const g=t=>p.find(x=>x.type===t)?.value||'';const m=g('month');return {m:parseInt(m,10),d:parseInt(g('day'),10),leap:/\D/.test(m)}}
+/* L=[[旧の月,旧の日,名前]…]。[-1,0,…] は旧正月の前の日。うるう月はのぞく */
+function lun(y,L,cal='chinese'){const c=LUC[cal+y]=LUC[cal+y]||(()=>{const o={};for(let k=`${y}-01-01`;k<=`${y}-12-31`;k=addD(k,1)){const x=lunOf(k,cal);if(!x)break;if(!x.leap&&!(x.m+'-'+x.d in o&&x.m>10))o[x.m+'-'+x.d]=k}if(cal==='chinese'&&LUX[y])for(let i=0;i<29;i++)o['1-'+(i+1)]=addD(LUX[y],i);return o})();return L.map(([m,d,n])=>{const k=m===-1?(c['1-1']?addD(c['1-1'],-1):''):c[m+'-'+d];return k?[k,n]:null}).filter(Boolean)}
+/* 清明（1980〜2099年の計算式） */
+const qm=y=>`${y}-04-0${Math.floor(4.8475+.242194*(y-1980))-Math.floor((y-1980)/4)}`;
+
+const pk=(y,m,d)=>`${y}-${pad2(m)}-${pad2(d)}`;
+const nth=(y,m,w,n)=>{/* m月の第n w曜日（n<0は最後） */if(n>0){const f=new Date(y,m-1,1).getDay();return pk(y,m,1+(w-f+7)%7+(n-1)*7)}const L=new Date(y,m,0);return pk(y,m,L.getDate()-(L.getDay()-w+7)%7)};
+const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return pk(y,n/31|0,n%31+1)};
+const obs=k=>{const w=parseD(k).getDay();return w===6?addD(k,-1):w===0?addD(k,1):k};
+const uk=k=>{const w=parseD(k).getDay();return w===6?addD(k,2):w===0?addD(k,1):k};
+/* 現地の祝日：法律で日が決まっているもの。移動・振替は国が毎年発表するので、手で直せるようにする */
+const CO={cn:['中国',y=>[[pk(y,1,1),'元旦'],...lun(y,[[-1,0,'春節の前日（除夕）'],[1,1,'春節'],[1,2,'春節'],[1,3,'春節'],[5,5,'端午節'],[8,15,'中秋節']]),[qm(y),'清明節'],[pk(y,5,1),'労働節'],[pk(y,5,2),'労働節'],[pk(y,10,1),'国慶節'],[pk(y,10,2),'国慶節'],[pk(y,10,3),'国慶節']],'連休の前後の移動（調休）と、土日の出勤・登校日は、毎年、国が発表します。発表されたら「日を足す」で入れてください。'],tw:['台湾',y=>[[pk(y,1,1),'元日'],...lun(y,[[-1,0,'除夕'],[1,1,'春節'],[1,2,'春節'],[1,3,'春節'],[5,5,'端午節'],[8,15,'中秋節']]),[pk(y,2,28),'和平記念日'],[pk(y,4,4),'児童節'],[qm(y),'清明節'],[pk(y,5,1),'労働節'],[pk(y,9,28),'教師節'],[pk(y,10,10),'国慶日'],[pk(y,10,25),'光復記念日'],[pk(y,12,25),'憲法記念日']],'春節の前の追加の休み（小年夜）や振替は、毎年の発表を確かめてください。'],kr:['韓国',y=>[[pk(y,1,1),'新正月'],...lun(y,[[-1,0,'ソルラル連休'],[1,1,'ソルラル'],[1,2,'ソルラル連休'],[4,8,'お釈迦様の誕生日'],[8,14,'秋夕連休'],[8,15,'秋夕'],[8,16,'秋夕連休']],'dangi'),[pk(y,3,1),'三一節'],[pk(y,5,5),'こどもの日'],[pk(y,6,6),'顕忠日'],[pk(y,8,15),'光復節'],[pk(y,10,3),'開天節'],[pk(y,10,9),'ハングルの日'],[pk(y,12,25),'クリスマス']],'代わりの休み（代替公休日）と、最近の改正（5/1・7/17 など）は、毎年の発表を確かめてください。'],th:['タイ',y=>[[pk(y,1,1),'元日'],[pk(y,4,6),'チャクリー王朝記念日'],[pk(y,4,13),'ソンクラーン'],[pk(y,4,14),'ソンクラーン'],[pk(y,4,15),'ソンクラーン'],[pk(y,5,4),'国王戴冠記念日'],[pk(y,6,3),'王妃誕生日'],[pk(y,7,28),'国王誕生日'],[pk(y,8,12),'母の日'],[pk(y,10,13),'ラーマ9世記念日'],[pk(y,10,23),'チュラロンコーン大王記念日'],[pk(y,12,5),'父の日'],[pk(y,12,10),'憲法記念日'],[pk(y,12,31),'大みそか']],'仏教の祝日（マーカブーチャーなど）と、土日に重なったときの振替は、手で足してください。'],sg:['シンガポール',y=>[[pk(y,1,1),'元日'],...lun(y,[[1,1,'旧正月'],[1,2,'旧正月']]),[addD(easter(y),-2),'グッドフライデー'],[pk(y,5,1),'労働者の日'],[pk(y,8,9),'ナショナルデー'],[pk(y,12,25),'クリスマス']],'ハリラヤ・ベサック・ディーパバリは、発表を見て手で足してください。'],us:['アメリカ',y=>[...[obs(pk(y,1,1)),obs(pk(y+1,1,1))].filter(k=>k.startsWith(y+'')).map(k=>[k,'元日']),[nth(y,1,1,3),'キング牧師の日'],[nth(y,2,1,3),'大統領の日'],[nth(y,5,1,-1),'メモリアルデー'],[obs(pk(y,6,19)),'ジューンティーンス'],[obs(pk(y,7,4)),'独立記念日'],[nth(y,9,1,1),'レイバーデー'],[nth(y,10,1,2),'コロンブス・デー'],[obs(pk(y,11,11)),'退役軍人の日'],[nth(y,11,4,4),'感謝祭'],[obs(pk(y,12,25)),'クリスマス']],'州や学区で休みがちがいます。'],uk:['イギリス（イングランド）',y=>{const b=parseD(pk(y,12,25)).getDay()===0?pk(y,12,27):uk(pk(y,12,25));const bx=[6,0].includes(parseD(pk(y,12,25)).getDay())?pk(y,12,parseD(pk(y,12,25)).getDay()===6?28:26):uk(pk(y,12,26));return [[uk(pk(y,1,1)),'元日'],[addD(easter(y),-2),'グッドフライデー'],[addD(easter(y),1),'イースターマンデー'],[nth(y,5,1,1),'アーリーメイ'],[nth(y,5,1,-1),'スプリング・バンクホリデー'],[nth(y,8,1,-1),'サマー・バンクホリデー'],[b,'クリスマス'],[bx,'ボクシングデー']]},'臨時のバンクホリデーが加わる年があります。'],de:['ドイツ（全国の共通）',y=>[[pk(y,1,1),'元日'],[addD(easter(y),-2),'聖金曜日'],[addD(easter(y),1),'復活祭の月曜日'],[pk(y,5,1),'メーデー'],[addD(easter(y),39),'昇天祭'],[addD(easter(y),50),'聖霊降臨祭の月曜日'],[pk(y,10,3),'統一の日'],[pk(y,12,25),'クリスマス'],[pk(y,12,26),'クリスマス2日目']],'州だけの祝日は、手で足してください。'],no:['なし（自分で入れる）',()=>[],'']};
+const KIND=[['l','現地の休み'],['s','学校の行事'],['h','学校の休み'],['w','登校・出勤する日（土日でも）']];
+const def=()=>({v:1,tab:'mo',co:'cn',y:+today().slice(0,4),m:+today().slice(5,7),E:[],hd:[],st:1,jo:false,lo:true,sat:false,a:'',b:'',nt:'海外の学校'});
+const LC={};
+const loc=k=>{const y=+k.slice(0,4),c=S.co+y;if(!LC[c]){const o=LC[c]={};CO[S.co][1](y).forEach(([d,n])=>o[d]=o[d]?o[d]+'・'+n:n)}const n=LC[c][k];return n&&!S.hd.includes(S.co+k)?n:''};
+const evs=k=>S.E.filter(e=>e.a<=k&&(e.b||e.a)>=k);
+/* その日の情報 */
+function inf(k){const w=parseD(k).getDay(),E=evs(k);const jp=holName(k)||'',lc=loc(k)||E.filter(e=>e.k==='l').map(e=>e.n).join('・');const we=w===0||(w===6&&!S.sat);const work=E.some(e=>e.k==='w');const off=!work&&(we||E.some(e=>e.k==='h')||(S.lo&&!!lc)||(S.jo&&!!jp));return {w,jp,lc,E,we,work,off}}
+const tags=(x)=>(x.jp?`<span class="j">日 ${esc(x.jp)}</span>`:'')+(x.lc?`<span class="l">現 ${esc(x.lc)}</span>`:'')+x.E.filter(e=>e.k!=='l').map(e=>`<span class="${e.k==='w'?'c':'s'}">${e.k==='h'?'休 ':e.k==='w'?'出 ':''}${esc(e.n)}</span>`).join('');
+const wo=()=>[...Array(7)].map((_,i)=>(i+S.st)%7);
+const mdays=(y,m)=>{const f=pk(y,m,1);const s=(parseD(f).getDay()-S.st+7)%7;const n=new Date(y,m,0).getDate();const t=Math.ceil((s+n)/7)*7;return [...Array(t)].map((_,i)=>addD(f,i-s))};
+const VIEWS={mo(){const y=S.y,m=S.m;const D=mdays(y,m);const M=pk(y,m,1).slice(0,7);const IN=D.filter(k=>k.startsWith(M));const n=IN.filter(k=>!inf(k).off).length;const df=IN.map(k=>[k,inf(k)]).filter(([k,x])=>!x.we&&!!x.jp!==!!x.lc);return `<div class="card"><h2>${y}年 ${m}月 <span class="sub">登校日 ${n}日</span><span class="r">${B('mv:-1','◀','sm ghost')}${B('td','今月','sm ghost')}${B('mv:1','▶','sm ghost')}${B('add','＋ 日を足す','sm main')}${B('pm','印刷','sm')}</span></h2><div class="cal">${wo().map(w=>`<div class="w" style="color:${w===0?'#dc2626':w===6?'#2563eb':'inherit'}">${WD[w]}</div>`).join('')}${D.map(k=>{const x=inf(k);return `<button class="dy ${k.startsWith(M)?'':'o'} ${k===today()?'t':''} ${x.w===0?'su':x.w===6?'sa':''}" style="${x.off?'background:color-mix(in srgb,var(--line) 45%,var(--card))':''}" data-act="dy:${k}"><b>${+k.slice(8)}</b>${tags(x)}</button>`}).join('')}</div><div class="row small" style="margin-top:8px"><span class="j" style="padding:1px 8px;border-radius:5px">日本の祝日</span><span class="l" style="padding:1px 8px;border-radius:5px">現地の祝日</span><span class="s" style="padding:1px 8px;border-radius:5px">学校</span><span class="c" style="padding:1px 8px;border-radius:5px">土日の登校・出勤</span><span class="muted">灰色は休みの日</span></div></div>${df.length?`<div class="card"><h2>どちらかだけ休みの日</h2>${df.map(([k,x])=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${jpD(k)}</b> ${x.jp?`日本だけ休み（${esc(x.jp)}）→ 日本の会社・役所・学校への連絡はつながりにくい日です`:`現地だけ休み（${esc(x.lc)}）→ 店・病院・配達・バスの動きを確かめてください`}</div>`).join('')}</div>`:''}`},
+ yr(){const ap=S.y;const L=[...Array(12)].map((_,i)=>{const m=(i+3)%12+1;return [m<4?ap+1:ap,m]});const c=L.map(([y,m])=>mdays(y,m).filter(k=>k.startsWith(pk(y,m,1).slice(0,7))&&!inf(k).off).length);return `<div class="card"><h2>${ap}年度 <span class="sub">登校日 ${sum(c)}日</span><span class="r">${B('yv:-1','◀','sm ghost')}${B('yv:1','▶','sm ghost')}${B('py','印刷','sm main')}</span></h2><p class="small muted">長い休みは「日を足す」で「学校の休み」として入れると、登校日数に反映されます。</p><div class="yr">${L.map(([y,m],i)=>mini(y,m,c[i])).join('')}</div></div>`},
+ ev(){const L=S.E.slice().sort((a,b)=>a.a.localeCompare(b.a));return `<div class="card"><h2>学校の行事・足した日 <span class="r">${B('add','＋ 日を足す','sm main')}${B('imp','カレンダーファイル（.ics）','sm ghost')}</span></h2>${L.map(e=>`<div class="row" style="border-bottom:1px solid var(--line);padding:7px 0"><b style="min-width:9em">${jpD(e.a)}${e.b&&e.b!==e.a?'〜'+jpD(e.b):''}</b><span class="badge on">${KIND.find(k=>k[0]===e.k)[1]}</span>${esc(e.n)}<span style="margin-left:auto"></span>${B('ee:'+e.id,'直す','sm ghost')}${X('de:'+e.id)}</div>`).join('')||`<div class="empty">まだありません<br>${B('demo','見本を入れる','sm ghost')}</div>`}</div>`},
+ set(){const y=S.y;const L=CO[S.co][1](y).slice().sort((a,b)=>a[0].localeCompare(b[0]));return `<div class="card"><h2>現地の国・地域</h2>${SEL('co',Object.entries(CO).map(([k,v])=>[k,v[0]]))}${CO[S.co][2]?`<div class="warnbox" style="margin-top:10px">${CO[S.co][2]}</div>`:''}<h3>${y}年の祝日 <span class="small muted">ちがう日は、印をはずして「日を足す」で入れ直せます</span></h3>${L.map(([k,n])=>`<label class="ck" style="display:flex;border-bottom:1px solid var(--line);padding:5px 0"><input type="checkbox" data-hd="${S.co+k}" ${S.hd.includes(S.co+k)?'':'checked'}>${jpD(k)}　${esc(n)}</label>`).join('')}<p class="small muted">法律などで決まった日と、旧暦からの計算です。正式な休みは、必ず現地の発表で確かめてください。</p></div><div class="card"><h2>学校の休み方</h2>${CK('lo','現地の祝日は学校も休み')}<br>${CK('jo','日本の祝日は学校も休み')}<br>${CK('sat','土曜日も登校日')}<div style="margin-top:10px">${SEG('st',[[1,'月曜はじまり'],[0,'日曜はじまり']])}</div>${F('学校の名前（印刷に出ます）',I('nt'))}</div>`}};
+const mini=(y,m,n,p)=>{const D=mdays(y,m),M=pk(y,m,1).slice(0,7);return `<div class="mm" ${p?'style="border:.2mm solid #999;border-radius:2mm;padding:1.5mm;break-inside:avoid"':''}><div style="display:flex;justify-content:space-between"><b>${m}月</b><span style="font-size:11px">${n}日</span></div><table><tr>${wo().map(w=>`<td style="font-weight:700;color:${w===0?'#dc2626':w===6?'#2563eb':'inherit'}">${WD[w]}</td>`).join('')}</tr>${[...Array(D.length/7)].map((_,r)=>`<tr>${D.slice(r*7,r*7+7).map(k=>{if(!k.startsWith(M))return '<td></td>';const x=inf(k);const t=[x.jp&&'日：'+x.jp,x.lc&&'現：'+x.lc,...x.E.map(e=>e.n)].filter(Boolean).join('／');const c=x.work?'background:#fef3c7;color:#92400e':x.jp&&x.lc?'background:#e9d5ff;color:#581c87;font-weight:800':x.jp?'background:#fee2e2;color:#991b1b;font-weight:800':x.lc?'background:#dbeafe;color:#1e40af;font-weight:800':x.E.some(e=>e.k==='h')?'background:#e5e7eb;color:#374151':x.E.length?'background:#dcfce7;color:#166534;font-weight:800':x.we?'color:#9ca3af':'';return `<td title="${esc(t)}" style="${c};-webkit-print-color-adjust:exact;print-color-adjust:exact">${+k.slice(8)}</td>`}).join('')}</tr>`).join('')}</table></div>`};
+async function edit(e,isN){const {v,data}=await dialogOpen(isN?'日を足す':'直す',`<select class="inp w100" name="k">${OPT(KIND,e.k)}</select><input class="inp w100" name="n" value="${esc(e.n)}" placeholder="名前（例：運動会・冬休み）" style="margin-top:8px"><div class="row" style="margin-top:8px"><input class="inp" type="date" name="a" value="${e.a}"> 〜 <input class="inp" type="date" name="b" value="${e.b||''}"></div><p class="small muted">1日だけなら、右は空のままで。</p>`,[['やめる','ghost','close'],['保存','main','ok']]);if(v!=='ok'||!data.a)return false;Object.assign(e,{k:data.k,n:data.n.trim()||KIND.find(k=>k[0]===data.k)[1],a:data.a,b:data.b&&data.b>data.a?data.b:''});return true}
+const pcol='-webkit-print-color-adjust:exact;print-color-adjust:exact';
+const ACT={mv(n){let m=S.m+ +n;if(m<1){m=12;S.y--}if(m>12){m=1;S.y++}S.m=m;save();render()},td(){S.y=+today().slice(0,4);S.m=+today().slice(5,7);save();render()},yv(n){S.y+=+n;save();render()},async add(){const e={id:uid(),k:'s',n:'',a:pk(S.y,S.m,1)<today()&&today().startsWith(pk(S.y,S.m,1).slice(0,7))?today():pk(S.y,S.m,1),b:''};if(await edit(e,1)){S.E.push(e);save();render()}},async dy(k){const x=inf(k);const {v}=await dialogOpen(jpD(k),`<div class="cal" style="display:block">${x.jp?`<p>🇯🇵 ${esc(x.jp)}</p>`:''}${x.lc?`<p>📍 ${esc(x.lc)}</p>`:''}${x.E.map(e=>`<p>${KIND.find(q=>q[0]===e.k)[1]}：${esc(e.n)}</p>`).join('')}<p class="b">${x.off?'休みの日':'登校日'}</p></div>`,[['とじる','ghost','close'],['この日に足す','main','ok']]);if(v==='ok'){const e={id:uid(),k:'s',n:'',a:k,b:''};if(await edit(e,1)){S.E.push(e);save();render()}}},async ee(id){const e=S.E.find(x=>x.id===id);if(await edit(e)){save();render()}},de(id){const i=S.E.findIndex(x=>x.id===id),o=S.E.splice(i,1)[0];save();render();toast('消しました','もどす',()=>{S.E.splice(i,0,o);save();render()})},
+ async imp(){const f=await pickFile('.ics,text/calendar');if(!f)return;const t=f.text.replace(/\r?\n[ \t]/g,'');const E=[];t.split('BEGIN:VEVENT').slice(1).forEach(b=>{const g=k=>{const m=b.match(new RegExp('^'+k+'[^:\\n]*:(.*)$','m'));return m?m[1].trim():''};const d=s=>/^\d{8}/.test(s)?`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`:'';const a=d(g('DTSTART'));if(!a)return;let e=d(g('DTEND'));if(e&&/^\d{8}$/.test(g('DTEND')))e=addD(e,-1);E.push({id:uid(),k:'s',n:g('SUMMARY').replace(/\\([,;\\])/g,'$1').replace(/\\n/gi,' '),a,b:e>a?e:''})});if(!E.length)return toast('予定が見つかりませんでした');const {v,data}=await dialogOpen(`${E.length}件の予定があります`,`<p>どの種類で入れますか？</p><select class="inp" name="k">${OPT(KIND,'l')}</select><p class="small muted">${E.slice(0,6).map(e=>esc(jpD(e.a)+' '+e.n)).join('<br>')}${E.length>6?'<br>…':''}</p>`,[['やめる','ghost','close'],['入れる','main','ok']]);if(v!=='ok')return;let n=0;E.forEach(e=>{e.k=data.k;if(!S.E.some(x=>x.a===e.a&&x.n===e.n)){S.E.push(e);n++}});save();render();toast(`${n}件 入れました`)},
+ pm(){const y=S.y,m=S.m,D=mdays(y,m),M=pk(y,m,1).slice(0,7);const bg={j:'#fee2e2',l:'#dbeafe',s:'#dcfce7',c:'#fef3c7'};const h=(D.length/7>5?26:31);printHTML(`<style>.pc td{border:.25mm solid #888;vertical-align:top;width:14.28%;height:${h}mm;padding:1mm;font-size:8.5pt;overflow:hidden}.pc span{display:block;border-radius:1mm;padding:.3mm 1mm;margin-top:.6mm;${pcol}}${Object.entries(bg).map(([k,c])=>`.pc .${k}{background:${c}}`).join('')}</style><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:20pt">${y}年 ${m}月</b><span style="font-size:10pt">${esc(S.nt)}　日＝日本の祝日　現＝${esc(CO[S.co][0])}の祝日</span></div><table class="pc" style="border-collapse:collapse;width:100%;table-layout:fixed"><tr>${wo().map(w=>`<th style="border:.25mm solid #888;color:${w===0?'#dc2626':w===6?'#2563eb':'#111'}">${WD[w]}</th>`).join('')}</tr>${[...Array(D.length/7)].map((_,r)=>`<tr>${D.slice(r*7,r*7+7).map(k=>{if(!k.startsWith(M))return '<td></td>';const x=inf(k);return `<td style="${x.off?`background:#f3f4f6;${pcol}`:''}"><b style="font-size:13pt;color:${x.w===0?'#dc2626':x.w===6?'#2563eb':'#111'}">${+k.slice(8)}</b>${tags(x)}</td>`}).join('')}</tr>`).join('')}</table>`,'A4 landscape','9mm')},
+ py(){const ap=S.y;const L=[...Array(12)].map((_,i)=>{const m=(i+3)%12+1;return [m<4?ap+1:ap,m]});const c=L.map(([y,m])=>mdays(y,m).filter(k=>k.startsWith(pk(y,m,1).slice(0,7))&&!inf(k).off).length);printHTML(`<style>.mm table{width:100%;border-collapse:collapse;font-size:8.5pt;text-align:center}.mm td{padding:.5mm 0}</style><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17pt">${ap}年度　年間カレンダー</b><span style="font-size:9pt">${esc(S.nt)}　登校日 ${sum(c)}日</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-top:2mm">${L.map(([y,m],i)=>mini(y,m,c[i],1)).join('')}</div><p style="font-size:9pt;${pcol}"><span style="background:#fee2e2">　</span> 日本の祝日　<span style="background:#dbeafe">　</span> ${esc(CO[S.co][0])}の祝日　<span style="background:#e9d5ff">　</span> 両方　<span style="background:#dcfce7">　</span> 学校の行事　<span style="background:#e5e7eb">　</span> 学校の休み　<span style="background:#fef3c7">　</span> 土日の登校</p>`,'A4 landscape','9mm')},
+ demo(){const y=+today().slice(0,4)-(+today().slice(5,7)<4?1:0);S.E.push(...[['h','夏休み',pk(y,7,18),pk(y,8,23)],['s','運動会',pk(y,10,17),''],['h','冬休み',pk(y,12,25),pk(y+1,1,7)],['s','卒業式',pk(y+1,3,12),''],['h','春休み',pk(y+1,3,20),pk(y+1,4,7)]].map(a=>({id:uid(),k:a[0],n:a[1],a:a[2],b:a[3]})));save();render()}};
+appStart({key:'futatsu-koyomi.v1',def,tabs:[['mo','月'],['yr','1年'],['ev','行事・足した日'],['set','現地・設定']],views:VIEWS,act:ACT,change(t){if(t.dataset.hd){const k=t.dataset.hd;S.hd=t.checked?S.hd.filter(x=>x!==k):[...S.hd,k];save();render()}},init(){S.tab='mo';S.y=+today().slice(0,4);S.m=+today().slice(5,7);S.st=+S.st}});
+</script>
+</body>
+</html>
